@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Visión Real Viviendas — Construcción modular en Wood Framing. Modelos desde 15m². Obra Gris, contado y financiado.">
+<meta name="description" content="Visión Real Viviendas — Casas prefabricadas. Modelos desde 15m². Entrega en obra gris, contado y financiado.">
 <title>Visión Real Viviendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#1B1F6B;
-  --purple:#534AB7;
+  --navy:#0d0d0d;
+  --purple:#C9A84C;
   --gold:#C9A84C;
   --gold-light:#e8c46a;
   --white:#ffffff;
@@ -20,8 +20,8 @@
   --text-light:#6b7280;
   --card-bg:#ffffff;
   --radius:12px;
-  --shadow:0 4px 24px rgba(27,31,107,.13);
-  --shadow-hover:0 12px 40px rgba(27,31,107,.22);
+  --shadow:0 4px 24px rgba(13,13,13,.13);
+  --shadow-hover:0 12px 40px rgba(13,13,13,.22);
   --transition:.35s cubic-bezier(.4,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -57,11 +57,11 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
   position:fixed;top:0;left:0;right:0;z-index:1000;
   display:flex;align-items:center;justify-content:space-between;
   padding:.85rem 4%;
-  background:rgba(27,31,107,.0);
+  background:rgba(13,13,13,.0);
   transition:background .4s,box-shadow .4s,padding .4s;
 }
 #navbar.scrolled{
-  background:rgba(27,31,107,.97);
+  background:rgba(13,13,13,.97);
   box-shadow:0 2px 20px rgba(0,0,0,.25);
   padding:.6rem 4%;
 }
@@ -95,7 +95,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 }
 .hero-overlay{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(135deg,rgba(27,31,107,.82) 0%,rgba(83,74,183,.45) 60%,rgba(0,0,0,.5) 100%);
+  background:linear-gradient(135deg,rgba(13,13,13,.82) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.5) 100%);
 }
 #particles-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .hero-content{
@@ -169,7 +169,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-top-color:var(--gold)}
 .service-icon{
   width:56px;height:56px;border-radius:14px;
-  background:linear-gradient(135deg,var(--navy),var(--purple));
+  background:linear-gradient(135deg,#0d0d0d,#2a2a2a);
   display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;
 }
 .service-icon svg{width:28px;height:28px;color:#fff}
@@ -194,7 +194,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 .nosotros-feature svg{width:18px;height:18px;color:var(--gold);flex-shrink:0}
 
 /* ── Catálogo ── */
-#catalogo{padding:6rem 6%;background:linear-gradient(160deg,#0f1248 0%,var(--navy) 60%,#1a154a 100%)}
+#catalogo{padding:6rem 6%;background:linear-gradient(160deg,#050505 0%,var(--navy) 60%,#161616 100%)}
 .catalogo-header{text-align:center;margin-bottom:3.5rem}
 .catalogo-header .section-title{color:#fff}
 .catalogo-header .section-sub{color:rgba(255,255,255,.65);margin:0 auto}
@@ -225,11 +225,11 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 .model-desc{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1.2rem}
 .model-actions{display:flex;gap:.6rem;flex-wrap:wrap}
 .btn-detail{
-  flex:1;background:var(--purple);color:#fff;font-size:.82rem;font-weight:600;
+  flex:1;background:var(--gold);color:#0d0d0d;font-size:.82rem;font-weight:600;
   padding:.6rem .9rem;border-radius:8px;text-align:center;
   transition:background var(--transition);
 }
-.btn-detail:hover{background:#6d64d4}
+.btn-detail:hover{background:var(--gold-light)}
 .btn-pdf{
   flex:1;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.5);
   color:var(--gold-light);font-size:.82rem;font-weight:600;
@@ -255,10 +255,10 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .4s ease}
 .gallery-item::after{
   content:'';position:absolute;inset:0;
-  background:rgba(27,31,107,.0);transition:background .35s;
+  background:rgba(13,13,13,.0);transition:background .35s;
 }
 .gallery-item:hover img{transform:scale(1.08)}
-.gallery-item:hover::after{background:rgba(27,31,107,.3)}
+.gallery-item:hover::after{background:rgba(13,13,13,.3)}
 
 /* ── Cotiza ── */
 #cotiza{padding:6rem 6%;background:#fff}
@@ -269,7 +269,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
   background:#fff;border-radius:var(--radius);
   box-shadow:var(--shadow-hover);
   padding:3rem 2.5rem;
-  border:1px solid rgba(27,31,107,.08);
+  border:1px solid rgba(13,13,13,.08);
 }
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.25rem}
@@ -281,7 +281,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
   outline:none;appearance:auto;
 }
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-  border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,31,107,.1);background:#fff;
+  border-color:var(--navy);box-shadow:0 0 0 3px rgba(13,13,13,.1);background:#fff;
 }
 .form-group input.error,.form-group select.error,.form-group textarea.error{border-color:#e53e3e}
 .form-group textarea{resize:vertical;min-height:100px}
@@ -358,7 +358,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
 .btn-ficha svg{width:18px;height:18px;flex-shrink:0}
 
 /* ── Footer ── */
-footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255,255,.07)}
+footer{background:#000000;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255,255,.07)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 .footer-logo img{height:44px;filter:brightness(0) invert(1);opacity:.8}
 .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
@@ -371,7 +371,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
   display:flex;align-items:center;justify-content:center;
   transition:background var(--transition);
 }
-.footer-social:hover{background:var(--purple)}
+.footer-social:hover{background:var(--gold)}
 .footer-social svg{width:16px;height:16px;color:rgba(255,255,255,.7)}
 
 /* ── WhatsApp Floating ── */
@@ -398,7 +398,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
 /* ── Modal ── */
 #modal-overlay{
   position:fixed;inset:0;z-index:2000;
-  background:rgba(10,10,30,.92);backdrop-filter:blur(6px);
+  background:rgba(0,0,0,.92);backdrop-filter:blur(6px);
   display:flex;align-items:center;justify-content:center;padding:1.5rem;
   opacity:0;pointer-events:none;transition:opacity .35s;
 }
@@ -450,7 +450,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
   padding:.75rem 1.8rem;border-radius:50px;
   transition:background var(--transition);
 }
-.modal-dl:hover{background:var(--purple)}
+.modal-dl:hover{background:var(--gold);color:#0d0d0d}
 .modal-dl svg{width:17px;height:17px}
 
 /* ── Responsive ── */
@@ -464,7 +464,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
 @media(max-width:768px){
   .nav-links{
     position:fixed;top:70px;left:0;right:0;
-    background:rgba(27,31,107,.97);
+    background:rgba(13,13,13,.97);
     flex-direction:column;gap:0;
     padding:0;
     max-height:0;overflow:hidden;
@@ -526,10 +526,10 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
     <div class="hero-content">
       <div class="hero-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Wood Framing
+        Casas Prefabricadas
       </div>
       <h1 class="hero-title">Tu Vivienda Ideal,<br><em>Hecha Realidad</em></h1>
-      <p class="hero-sub">Construimos viviendas modulares de alta calidad en Wood Framing. Desde 15m², entrega Obra Gris en todo el país.</p>
+      <p class="hero-sub">Construimos casas prefabricadas de alta calidad. Desde 15m², entrega en Obra Gris.</p>
       <div class="hero-btns">
         <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
         <a href="#contacto" class="btn-outline">Consultar Ahora</a>
@@ -558,8 +558,8 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
       <div class="stat-label">Gris</div>
     </div>
     <div class="stat-item fade-up" data-delay="4">
-      <div class="stat-num stat-text">Wood</div>
-      <div class="stat-label">Framing</div>
+      <div class="stat-num stat-text">Casa</div>
+      <div class="stat-label">Prefabricada</div>
     </div>
   </div>
 </section>
@@ -576,8 +576,8 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
       <div class="service-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
       </div>
-      <h3>Construcción en Wood Framing</h3>
-      <p>Sistema constructivo en Wood Framing de última generación. Más rápido, más eficiente y con mejor aislación térmica y acústica que la construcción tradicional.</p>
+      <h3>Casas Prefabricadas</h3>
+      <p>Sistema constructivo prefabricado de última generación. Más rápido, más eficiente y con mejor aislación térmica y acústica que la construcción tradicional.</p>
     </div>
     <div class="service-card fade-up" data-delay="2">
       <div class="service-icon">
@@ -591,7 +591,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
       <h3>Obra Gris</h3>
-      <p>Nos encargamos de todo el proceso: desde el diseño y los planos hasta la construcción e instalaciones. Tu casa lista para habitar, sin preocupaciones adicionales.</p>
+      <p>Nos encargamos de todo el proceso, desde el diseño hasta la construcción. Te entregamos tu casa en obra gris, lista para que la termines a tu gusto.</p>
     </div>
   </div>
 </section>
@@ -601,17 +601,13 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
   <div class="nosotros-grid">
     <div class="nosotros-text fade-left">
       <span class="section-label">Quiénes somos</span>
-      <h2 class="section-title">Construimos Sueños <em style="font-style:italic;color:var(--purple)">con Pasión</em></h2>
-      <p>En Visión Real Viviendas somos especialistas en construcción en Wood Framing, ofreciendo soluciones habitacionales de calidad superior a precios accesibles. Construimos hogares con los sistemas más modernos del mercado.</p>
-      <p>Nuestro equipo de profesionales combina experiencia técnica con un profundo compromiso con cada cliente. Desde el primer plano hasta la entrega de llaves, estamos presentes en cada etapa del proceso.</p>
+      <h2 class="section-title">Construimos Sueños <em style="font-style:italic;color:var(--gold)">con Pasión</em></h2>
+      <p>En Visión Real Viviendas somos especialistas en casas prefabricadas, ofreciendo soluciones habitacionales de calidad superior a precios accesibles. Construimos hogares con los sistemas más modernos del mercado.</p>
+      <p>Nuestro equipo de profesionales combina experiencia técnica con un profundo compromiso con cada cliente. Desde el primer plano hasta la entrega de la obra gris, estamos presentes en cada etapa del proceso.</p>
       <div class="nosotros-features">
         <div class="nosotros-feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          Wood Framing
-        </div>
-        <div class="nosotros-feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          Envío a todo el país
+          Casa prefabricada
         </div>
         <div class="nosotros-feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -653,7 +649,7 @@ footer{background:#0b0e38;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
   <div class="galeria-header">
     <p class="section-label fade-up">Obras realizadas</p>
     <h2 class="section-title fade-up" data-delay="1">Galería de Proyectos — Obras Realizadas</h2>
-    <p class="section-sub fade-up" data-delay="2" style="margin:0 auto">Conocé algunos de nuestros modelos y proyectos en todo el país.</p>
+    <p class="section-sub fade-up" data-delay="2" style="margin:0 auto">Conocé algunos de nuestros modelos y proyectos realizados.</p>
   </div>
   <div class="gallery-grid" id="gallery-grid"></div>
 </section>
@@ -860,7 +856,7 @@ function enc(path) {
 const MODELS = [
   {
     id:'m15', size:'15m²', name:'Modelo 15',
-    desc:'Vivienda modular compacta de 15m² en Wood Framing. Ideal como habitación adicional, uso vacacional o primera vivienda. Excelente aislación térmica y acústica.',
+    desc:'Casa prefabricada compacta de 15m². Ideal como habitación adicional, uso vacacional o primera vivienda. Excelente aislación térmica y acústica.',
     folder: BASE + '/15m2',
     cover:'15m2.jpeg',
     gallery:['15m2.jpeg','15m2 noche.jpeg','plano 15m2.png'],
@@ -869,7 +865,7 @@ const MODELS = [
   },
   {
     id:'m18', size:'18m²', name:'Modelo Americana 18',
-    desc:'Vivienda de 18m² con diseño optimizado en Wood Framing. Terminaciones de alta calidad, lista para habitar. Perfecta para lotes pequeños o como unidad independiente.',
+    desc:'Casa prefabricada de 18m² con diseño optimizado. Perfecta para lotes pequeños o como unidad independiente.',
     folder: BASE + '/18m',
     cover:'9A8E93CA-B6E5-4E1C-A3D0-D0FF73671EC9.png',
     gallery:['9A8E93CA-B6E5-4E1C-A3D0-D0FF73671EC9.png','IMG_1362.jpeg','WhatsApp Image 2026-01-29 at 8.40.55 PM.jpeg'],
@@ -886,8 +882,8 @@ const MODELS = [
     tag:'Compacto'
   },
   {
-    id:'m25cab', size:'25m² Cabaña', name:'Cabaña Wood Frame 5570',
-    desc:'Cabaña en Wood Framing de 25m². Perfecta como alojamiento turístico o refugio de montaña. Estructura de madera tratada, aislación superior y diseño rústico-moderno.',
+    id:'m25cab', size:'25m² Cabaña', name:'Cabaña 5570',
+    desc:'Cabaña prefabricada de 25m². Perfecta como alojamiento turístico o refugio de montaña. Estructura de madera tratada, aislación superior y diseño rústico-moderno.',
     folder: BASE + '/25m2 cabaña',
     cover:'25m2 Cabaña.jpeg',
     gallery:['25m2 Cabaña.jpeg'],
@@ -896,7 +892,7 @@ const MODELS = [
   },
   {
     id:'m30', size:'30m²', name:'Modelo Americana 30',
-    desc:'30m² en estilo americano con ambientes definidos. Incluye living, cocina, baño completo y dormitorio. Construcción en Wood Framing con terminaciones premium.',
+    desc:'30m² en estilo americano con ambientes definidos. Incluye living, cocina, baño completo y dormitorio. Casa prefabricada con materiales de primera calidad.',
     folder: BASE + '/30m2',
     cover:'WhatsApp Image 2026-01-29 at 9.43.26 PM.jpeg',
     gallery:['WhatsApp Image 2026-01-29 at 9.43.26 PM.jpeg','WhatsApp Image 2026-01-29 at 9.44.56 PMplano.jpeg','WhatsApp Image 2026-01-30 at 1.12.21 AM.jpeg'],
@@ -932,7 +928,7 @@ const MODELS = [
   },
   {
     id:'m47', size:'47m²', name:'Modelo 206100',
-    desc:'47m² con amplio living-comedor, cocina completa, dormitorio y baño. Diseño funcional en Wood Framing, perfecto para parejas o familias pequeñas.',
+    desc:'47m² con amplio living-comedor, cocina completa, dormitorio y baño. Casa prefabricada de diseño funcional, perfecta para parejas o familias pequeñas.',
     folder: BASE + '/47m2',
     cover:'ChatGPT Image 7 may 2026, 02_32_41 p.m..png',
     gallery:['47 TRAD (2).jpeg','47 TRAD.jpeg','ChatGPT Image 7 may 2026, 02_32_41 p.m..png','ChatGPT Image 7 may 2026, 02_35_19 p.m..png'],
@@ -958,8 +954,8 @@ const MODELS = [
     tag:'Mediano'
   },
   {
-    id:'m67', size:'67,32m²', name:'Steel o Wood 67',
-    desc:'El modelo 67,32m² en Wood Framing de alto rendimiento. 3 dormitorios, 2 baños, living-comedor integrado y cocina completa. Construcción de alta performance.',
+    id:'m67', size:'67,32m²', name:'Modelo 67',
+    desc:'El modelo 67,32m², casa prefabricada de alto rendimiento. 3 dormitorios, 2 baños, living-comedor integrado y cocina completa. Construcción de alta performance.',
     folder: BASE + '/67,32m2',
     cover:'67,32m2 steel o wood.jpeg',
     gallery:['67,32m2 steel o wood.jpeg','67,32m2 steel o wood.jpeg 3D.jpeg','67,32m2 steel o wood.jpeg plano .jpeg','67,32m2 steel o wood.jpegg.jpeg','Firefly_Gemini Flash_dame esta imagen en 1080x1920 250989.png'],
@@ -986,7 +982,7 @@ const MODELS = [
   },
   {
     id:'mdup30', size:'Dúplex 30m²', name:'Dúplex 30',
-    desc:'Dúplex moderno de 30m² en dos plantas. Diseño inteligente que maximiza el espacio en lotes reducidos. Construcción en Wood Framing con terminaciones de primera.',
+    desc:'Dúplex moderno de 30m² en dos plantas. Diseño inteligente que maximiza el espacio en lotes reducidos. Casa prefabricada con materiales de primera calidad.',
     folder: BASE + '/Duplex 30m2',
     cover:'Duplex 30m2.png',
     gallery:['ChatGPT Image 7 may 2026, 16_35_49.png','Duplex 30m2.png','duplex30m2.png','plano 30m2 duplex.jpeg'],
@@ -995,7 +991,7 @@ const MODELS = [
   },
   {
     id:'mquincho', size:'Quincho 40m²', name:'Quincho Premium',
-    desc:'Quincho de 40m² con parrilla integrada, barra y espacio cubierto para reuniones. Construcción en Wood Framing con materiales de primera línea.',
+    desc:'Quincho de 40m² con parrilla integrada, barra y espacio cubierto para reuniones. Casa prefabricada con materiales de primera línea.',
     folder: BASE + '/Quincho 40m2',
     cover:'ChatGPT Image 7 may 2026, 04_16_56 p.m..png',
     gallery:['ChatGPT Image 7 may 2026, 04_16_56 p.m..png','ChatGPT Image 7 may 2026, 16_19_36.png','ChatGPT Image 7 may 2026, 16_21_25.png','WhatsApp Image 2026-02-01 at 12.23.38 AM,m.jpeg','WhatsApp Image 2026-02-01 at 12.23.38 AM.jpeg','WhatsApp Image 2026-02-01 at 12.23.39 AMplano.jpeg'],
