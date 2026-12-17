@@ -504,6 +504,11 @@ footer{background:#000000;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
 .model-size{font-size:1.6rem;margin-bottom:.15rem}
 .model-feats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.2rem}
 .model-feats span{display:inline-flex;align-items:center;gap:.4rem;background:var(--off-white);border:1px solid rgba(13,13,13,.06);border-radius:50px;padding:.35rem .75rem;font-size:.8rem;font-weight:600;color:#2b2f38}
+.model-note{position:absolute;left:12px;bottom:12px;background:rgba(13,13,13,.72);color:#fff;font-size:.7rem;font-weight:600;padding:.28rem .7rem;border-radius:50px;letter-spacing:.02em}
+.gal-label{position:absolute;top:.9rem;left:.9rem;z-index:3;background:var(--gold);color:#0d0d0d;font-size:.8rem;font-weight:700;padding:.35rem .9rem;border-radius:50px}
+.gal-label.gris{background:#fff;color:#0d0d0d}
+.gal-label.plano{background:#0d0d0d;color:#fff}
+.modal-gallery.blank{background:#fff}
 .model-feats svg{width:16px;height:16px;color:#A8862F}
 .btn-cotiza-card{flex:1.4;background:var(--gold);color:#0d0d0d;font-size:.9rem;font-weight:700;padding:.75rem .9rem;border-radius:50px;text-align:center;border:0;cursor:pointer;font-family:inherit;transition:background .3s}
 .btn-cotiza-card:hover{background:var(--gold-light)}
@@ -832,6 +837,7 @@ footer{background:#000000;padding:3rem 6% 2rem;border-top:1px solid rgba(255,255
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
         <div class="gallery-dots" id="gallery-dots"></div>
+        <span class="gal-label" id="gal-label"></span>
       </div>
       <div class="modal-info">
         <h3 id="modal-subtitle"></h3>
@@ -862,30 +868,36 @@ function enc(path) {
 /* ─── MODELS DATA ─── */
 const MODELS = [
   {
-    id:'m15', size:'15m²', name:'Modelo 15',
-    desc:'Casa prefabricada compacta de 15m². Ideal como habitación adicional, uso vacacional o primera vivienda. Excelente aislación térmica y acústica.',
-    folder: BASE + '/15m2',
-    cover:'15m2.jpeg',
-    gallery:['15m2.jpeg','15m2 noche.jpeg','plano 15m2.png'],
-    pdf: BASE + '/15m2/Catalogo 15m2 .pdf',
+    id:'m15', size:'15m²', name:'Modelo 15', nuevo:true,
+    desc:'Monoambiente de 15 m² (5,00 x 3,00 m) con baño. Ideal como habitación adicional, oficina o uso vacacional. Se entrega en obra gris.',
+    specs:{tipo:'Monoambiente', banos:1, medidas:'5,00 x 3,00 m'},
+    folder:'modelos-2027/15m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/15m2/catalogo-15m2.pdf',
     tag:'Compacto'
   },
   {
-    id:'m18', size:'18m²', name:'Modelo Americana 18',
-    desc:'Casa prefabricada de 18m² con diseño optimizado. Perfecta para lotes pequeños o como unidad independiente.',
-    folder: BASE + '/18m',
-    cover:'9A8E93CA-B6E5-4E1C-A3D0-D0FF73671EC9.png',
-    gallery:['9A8E93CA-B6E5-4E1C-A3D0-D0FF73671EC9.png','IMG_1362.jpeg','WhatsApp Image 2026-01-29 at 8.40.55 PM.jpeg'],
-    pdf: BASE + '/18m/18m2 americana .pdf',
+    id:'m18', size:'18m²', name:'Modelo Americana 18', nuevo:true,
+    desc:'Monoambiente de 18 m² (6,00 x 3,00 m) con baño. Perfecto para lotes pequeños o como unidad independiente. Se entrega en obra gris.',
+    specs:{tipo:'Monoambiente', banos:1, medidas:'6,00 x 3,00 m'},
+    folder:'modelos-2027/18m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/18m2/catalogo-18m2.pdf',
     tag:'Compacto'
   },
   {
-    id:'m21', size:'21m²', name:'Modelo Minimalista 21',
-    desc:'Diseño minimalista de 21m² que aprovecha cada centímetro. Living comedor integrado, kitchenette y dormitorio. El balance perfecto entre funcionalidad y estética.',
-    folder: BASE + '/21m2',
-    cover:'WhatsApp Image 2026-02-02 at 4.03.20 PM (1).jpeg',
-    gallery:['WhatsApp Image 2026-02-02 at 4.03.00 PM.jpeg','WhatsApp Image 2026-02-02 at 4.03.20 PM (1).jpeg','WhatsApp Image 2026-02-02 at 4.03.20 PM.jpeg','WhatsApp Image 2026-02-02 at 4.03.21 PM.jpeg'],
-    pdf: BASE + '/21m2/21m2 minimalista .pdf',
+    id:'m21', size:'21m²', name:'Modelo Minimalista 21', nuevo:true,
+    desc:'21 m² (7,00 x 3,00 m) con dormitorio, cocina comedor y baño. Aprovecha cada centímetro. Se entrega en obra gris.',
+    specs:{dorm:1, banos:1, medidas:'7,00 x 3,00 m'},
+    folder:'modelos-2027/21m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/21m2/catalogo-21m2.pdf',
     tag:'Compacto'
   },
   {
@@ -898,30 +910,36 @@ const MODELS = [
     tag:'Cabaña'
   },
   {
-    id:'m30', size:'30m²', name:'Modelo Americana 30',
-    desc:'30m² en estilo americano con ambientes definidos. Incluye living, cocina, baño completo y dormitorio. Casa prefabricada con materiales de primera calidad.',
-    folder: BASE + '/30m2',
-    cover:'WhatsApp Image 2026-01-29 at 9.43.26 PM.jpeg',
-    gallery:['WhatsApp Image 2026-01-29 at 9.43.26 PM.jpeg','WhatsApp Image 2026-01-29 at 9.44.56 PMplano.jpeg','WhatsApp Image 2026-01-30 at 1.12.21 AM.jpeg'],
-    pdf: BASE + '/30m2/30M2 Americana.pdf',
+    id:'m30', size:'30m²', name:'Modelo Americana 30', nuevo:true,
+    desc:'30 m² (6,00 x 5,00 m) con 2 dormitorios, cocina comedor, baño y lavadero. Se entrega en obra gris.',
+    specs:{dorm:2, banos:1, medidas:'6,00 x 5,00 m'},
+    folder:'modelos-2027/30m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/30m2/catalogo-30m2.pdf',
     tag:'Mediano'
   },
   {
-    id:'m33', size:'33m²', name:'Modelo 101010',
-    desc:'El modelo 33m² 101010 ofrece una distribución inteligente con living-comedor, cocina separada, baño y dormitorio. Diseño versátil adaptable a distintos terrenos.',
-    folder: BASE + '/33m2',
-    cover:'33m2.jpeg',
-    gallery:['33m2.jpeg','33m2..jpeg','plano 33m2.jpeg'],
-    pdf: BASE + '/33m2/Catalogo 33m2 modelo 101010.pdf',
+    id:'m33', size:'33m²', name:'Modelo 101010', nuevo:true,
+    desc:'33 m² (6,60 x 5,00 m) con dormitorio con placard, cocina comedor y living integrados, baño y lavadero. Se entrega en obra gris.',
+    specs:{dorm:1, banos:1, medidas:'6,60 x 5,00 m'},
+    folder:'modelos-2027/33m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/33m2/catalogo-33m2.pdf',
     tag:'Mediano'
   },
   {
-    id:'m36', size:'36m²', name:'Modelo Clásico 36',
-    desc:'36m² con distribución clásica y ambientes amplios. Living, cocina-comedor, baño completo y dormitorio principal. Excelente relación superficie/confort.',
-    folder: BASE + '/36m2',
-    cover:'36m2.png',
-    gallery:['36m2.png'],
-    pdf: BASE + '/36m2/Catalogo 36m2 .pdf',
+    id:'m36', size:'36m²', name:'Modelo Clásico 36', nuevo:true,
+    desc:'36 m² (6,00 x 6,00 m) con 2 dormitorios con placard, cocina comedor con lugar para sillón, baño y lavadero. Se entrega en obra gris.',
+    specs:{dorm:2, banos:1, medidas:'6,00 x 6,00 m'},
+    folder:'modelos-2027/36m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/36m2/catalogo-36m2.pdf',
     tag:'Mediano'
   },
   {
@@ -934,39 +952,47 @@ const MODELS = [
     tag:'Dúplex'
   },
   {
-    id:'m47', size:'47m²', name:'Modelo 206100',
-    desc:'47m² con amplio living-comedor, cocina completa, dormitorio y baño. Casa prefabricada de diseño funcional, perfecta para parejas o familias pequeñas.',
-    folder: BASE + '/47m2',
-    cover:'ChatGPT Image 7 may 2026, 02_32_41 p.m..png',
-    gallery:['47 TRAD (2).jpeg','47 TRAD.jpeg','ChatGPT Image 7 may 2026, 02_32_41 p.m..png','ChatGPT Image 7 may 2026, 02_35_19 p.m..png'],
-    pdf: BASE + '/47m2/Catalogo  47m2 modelo 206100.pdf',
+    id:'m47', size:'47m²', name:'Modelo 206100', nuevo:true,
+    desc:'47 m² (7,00 x 6,70 m) con 2 dormitorios con placard, cocina, comedor y living corridos y baño. Se entrega en obra gris.',
+    specs:{dorm:2, banos:1, medidas:'7,00 x 6,70 m'},
+    folder:'modelos-2027/47m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/47m2/catalogo-47m2.pdf',
     tag:'Mediano'
   },
   {
-    id:'m51', size:'51m²', name:'Modelo 656',
-    desc:'El modelo 656 de 51m² combina diseño moderno con funcionalidad. Ambientes generosos, dormitorio, baño completo y espacios de guardado optimizados.',
-    folder: BASE + '/51m2',
-    cover:'51m2 dia.jpeg',
-    gallery:['51m2 dia.jpeg','51m2 n.jpeg'],
-    pdf: BASE + '/51m2/Catalogo 51m2 modelo 656.pdf',
+    id:'m51', size:'51m²', name:'Modelo 656', nuevo:true,
+    desc:'51 m² (7,70 x 6,70 m) con 2 dormitorios, cocina, comedor y living, y baño. Se entrega en obra gris.',
+    specs:{dorm:2, banos:1, medidas:'7,70 x 6,70 m'},
+    folder:'modelos-2027/51m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/51m2/catalogo-51m2.pdf',
     tag:'Mediano'
   },
   {
-    id:'m54', size:'54m²', name:'Modelo Premium 54',
-    desc:'54m² de diseño premium con todos los ambientes. Living-comedor amplio, cocina independiente, dormitorios y baño completo. La opción más completa de la gama media.',
-    folder: BASE + '/54m2',
-    cover:'WhatsApp Image 2026-01-30 at 1.07.49 PM.jpeg',
-    gallery:['WhatsApp Image 2026-01-30 at 1.07.49 PM.jpeg','plano 54m2.jpeg','WhatsApp Image 2026-02-03 at 4.51.12 PMre.jpeg','WhatsApp Image 2026-02-03 at 4.51.13 PM.jpeg','WhatsApp Image 2026-02-03 at 4.51.13 PM3d.jpeg','WhatsApp Image 2026-02-03 at 4.51.13 PMss.jpeg'],
-    pdf: BASE + '/54m2/54m2.pdf',
+    id:'m54', size:'54m²', name:'Modelo Premium 54', nuevo:true,
+    desc:'54 m² (9,00 x 6,00 m) con 2 dormitorios con placard, cocina, comedor y living amplios, recibidor y baño. Se entrega en obra gris.',
+    specs:{dorm:2, banos:1, medidas:'9,00 x 6,00 m'},
+    folder:'modelos-2027/54m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/54m2/catalogo-54m2.pdf',
     tag:'Mediano'
   },
   {
-    id:'m67', size:'67,32m²', name:'Modelo 67',
-    desc:'El modelo 67,32m², casa prefabricada de alto rendimiento. 3 dormitorios, 2 baños, living-comedor integrado y cocina completa. Construcción de alta performance.',
-    folder: BASE + '/67,32m2',
-    cover:'67,32m2 steel o wood.jpeg',
-    gallery:['67,32m2 steel o wood.jpeg','67,32m2 steel o wood.jpeg 3D.jpeg','67,32m2 steel o wood.jpeg plano .jpeg','67,32m2 steel o wood.jpegg.jpeg','Firefly_Gemini Flash_dame esta imagen en 1080x1920 250989.png'],
-    pdf: BASE + '/67,32m2/67m2.pdf',
+    id:'m67', size:'67m²', name:'Modelo 67', nuevo:true,
+    desc:'67 m² (6,60 x 10,20 m) con 3 dormitorios, 2 baños, cocina, comedor y living integrados. Se entrega en obra gris.',
+    specs:{dorm:3, banos:2, medidas:'6,60 x 10,20 m'},
+    folder:'modelos-2027/67m2',
+    cover:'exterior-terminado.jpg',
+    gallery:['exterior-obra-gris.jpg', 'interior-obra-gris.jpg', 'exterior-terminado.jpg', 'interior-terminado.jpg', 'plano.jpg'],
+    labels:['Así la recibís', 'Así la recibís', 'Así puede quedar', 'Así puede quedar', 'Plano'],
+    pdf:'modelos-2027/67m2/catalogo-67m2.pdf',
     tag:'Grande'
   },
   {
@@ -1048,6 +1074,13 @@ const GALLERY_IMGS = [
     plantas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V11l7-6 7 6v10M9 21v-6h6v6"/></svg>'
   };
   const feats = m => {
+    if(m.specs){
+      const sp = m.specs, o = [`<span>${IC.m2}${m.size.replace('m²','')} m²</span>`];
+      if(sp.tipo) o.push(`<span>${IC.dorm}${sp.tipo}</span>`);
+      else o.push(`<span>${IC.dorm}${sp.dorm} ${sp.dorm>1?'dormitorios':'dormitorio'}</span>`);
+      o.push(`<span>${IC.bano}${sp.banos} ${sp.banos>1?'baños':'baño'}</span>`);
+      return o.join('');
+    }
     const d = m.desc.toLowerCase(), out = [];
     const sup = (m.size.match(/[\d,]+/)||[''])[0];
     out.push(`<span>${IC.m2}${sup} m²</span>`);
@@ -1069,6 +1102,7 @@ const GALLERY_IMGS = [
       <div class="model-img">
         <img src="${imgSrc}" alt="${m.size} - ${m.name}" loading="lazy">
         <span class="model-tag">${m.tag}</span>
+        ${m.nuevo ? '<span class="model-note">Terminación a cargo del cliente</span>' : ''}
       </div>
       <div class="model-body">
         <div class="model-size">${m.size}</div>
@@ -1157,6 +1191,10 @@ function renderModalGallery(){
   const dots = document.getElementById('gallery-dots');
   img.src    = enc(m.folder + '/' + m.gallery[currentImg]);
   img.alt    = `${m.size} imagen ${currentImg + 1}`;
+  const gl = document.getElementById('gal-label');
+  const lb = m.labels ? m.labels[currentImg] : '';
+  gl.textContent = lb || ''; gl.style.display = lb ? '' : 'none';
+  gl.className = 'gal-label' + (lb === 'Así la recibís' ? ' gris' : lb === 'Plano' ? ' plano' : '');
   dots.innerHTML = '';
   m.gallery.forEach((_, i) => {
     const d = document.createElement('div');
